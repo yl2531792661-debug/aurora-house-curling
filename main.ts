@@ -1,8 +1,5 @@
-// AURORA HOUSE — Curling: entry program for make.fun best-curling-game-20261228-2125.
-// The game is a single offline HTML file (game/index.html): mouse aim with a forecast line,
-// hold/release throw, Q/E spin, Space sweep with penguin sweepers, elastic takeouts, an AI
-// opponent, 4 ends x 8 stones per side, a settlement ledger and an 8-shot codex. This program
-// hands it in: copies game/ and screenshots/ to /output and writes dossier.json via buildDossier.
+// AURORA HOUSE — Curling (v9): champion-style deep-purple sheet, Jesse vs Wendy,
+// route line without a landing point, sweeping adjusts the line, real hammer rule.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -27,7 +24,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-console.log('AURORA HOUSE — Curling: 4 ends x 8 stones, forecast + spin + sweep, handing in game/ + screenshots/');
+console.log('AURORA HOUSE — Curling: 4 ends x 8 stones, Jesse vs Wendy');
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
